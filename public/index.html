@@ -120,7 +120,7 @@
             <div class="job-body">
               <h3>Independent Software Projects</h3>
               <p class="job-org">Self-directed · San Diego, CA</p>
-              <p>Building my own products: a training journal for service-dog handlers, two paper-trading systems (one driven by machine-learning signals, one an AI market-analysis agent built on Claude Code), and an open-source poker game with a terminal and web UI. Details in <a href="#projects">Projects</a>.</p>
+              <p>Building my own products: BullForge, an event-driven ML trading research platform (public on GitHub); PaperMachine, an AI paper-trading agent built on Claude Code; a training journal for service-dog handlers; and an open-source poker game with a terminal and web UI. Details in <a href="#projects">Projects</a>.</p>
             </div>
           </li>
 
@@ -203,10 +203,20 @@
     <section class="section section-alt" id="projects" aria-labelledby="projects-h">
       <div class="wrap">
         <h2 id="projects-h"><span class="h-num" aria-hidden="true">02</span> Recent projects</h2>
-        <p class="section-intro">What I've built since February 2026. Handler's Log and Texas Hold'em poker are live; the trading systems run on paper money and their repositories are private.</p>
+        <p class="section-intro">What I've built since February 2026. Handler's Log and the poker game are live, BullForge's source is public on GitHub, and both trading systems trade paper money only.</p>
 
         <div class="cards">
           <article class="card card-feature">
+            <div class="card-head">
+              <h3>BullForge</h3>
+              <span class="pill">Public repo</span>
+            </div>
+            <p>An event-driven research platform for machine-learning trading signals, built as seven async Python services that talk over Redis pub/sub and store data in TimescaleDB. It streams Alpaca market data, computes features, trains per-symbol gradient-boosting, logistic-regression, and LSTM models, and ensembles their predictions into orders on an Alpaca paper account. A walk-forward backtester replays the same pipeline over history, a reconciler merges three order-update streams into one idempotent ledger, and a monitor disables models whose live accuracy drifts and enforces tiered trading halts. 1,148 tests run in GitHub Actions, 120 of them against real TimescaleDB and Redis.</p>
+            <p class="tags"><span>Python</span><span>asyncio</span><span>TimescaleDB</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>scikit-learn</span><span>PyTorch</span><span>GitHub Actions</span></p>
+            <p class="card-links"><a href="https://github.com/jarquet/BullForge" rel="noopener">github.com/jarquet/BullForge <span aria-hidden="true">↗</span></a></p>
+          </article>
+
+          <article class="card">
             <div class="card-head">
               <h3>Handler's Log</h3>
               <span class="pill pill-live">Live</span>
@@ -223,15 +233,6 @@
             </div>
             <p>An AI trading agent that runs on scheduled Claude Code routines. Each trading day it researches S&amp;P 500 candidates against five defined setups, writes a thesis for every proposed trade, and paper-trades through the Alpaca API. Python guardrails, not prompts, enforce the risk limits, protective stops, and kill switch. A weekly report reviews each closed trade against its thesis and updates the lessons file the agent reads before every run.</p>
             <p class="tags"><span>Python</span><span>Claude Code</span><span>Agentic workflows</span><span>Alpaca API</span></p>
-          </article>
-
-          <article class="card">
-            <div class="card-head">
-              <h3>BullForge</h3>
-              <span class="pill">Private repo</span>
-            </div>
-            <p>A machine-learning trading platform built as seven Dockerized Python services that talk over Redis pub/sub. It streams Alpaca market data into TimescaleDB, computes features, trains per-symbol LightGBM, gradient-boosting, LSTM, and MLP models, and ensembles their predictions into signals that it paper-trades on stocks and crypto. It also includes a walk-forward backtester, broker reconciliation, live-vs-backtest drift monitoring with tiered halts, and an operator dashboard.</p>
-            <p class="tags"><span>Python</span><span>asyncio</span><span>TimescaleDB</span><span>Redis</span><span>Docker</span><span>PyTorch</span><span>LightGBM</span></p>
           </article>
 
           <article class="card">
